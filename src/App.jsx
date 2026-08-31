@@ -4,7 +4,9 @@ import { useState, useEffect } from "react";
 import { v4 } from "uuid";
 import Title from "./components/Title";
 function App() {
-  const [tasks, setTasks] = useState(JSON.parse(localStorage.getItem("tasks")));
+  const [tasks, setTasks] = useState(
+    JSON.parse(localStorage.getItem("tasks")) || [],
+  );
 
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(tasks));
